@@ -1,0 +1,41 @@
+{
+  "name": "arm64-devops",
+  "version": "1.0.0",
+  "description": "ECI + NAS arm64 DevOps CLI with TUI",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": false,
+  "bin": {
+    "arm64-devops": "./dist/index.js"
+  },
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "build": "bun build src/index.ts --outfile=dist/index.js --target=node",
+    "build:check" : "tsc --noEmit",
+    "prepublish": "bun run build",
+    "lint": "eslint \"src/**/*.{ts,tsx}\""
+  },
+  "dependencies": {
+    "@alicloud/eci20180808": "^2.1.2",
+    "@alicloud/nas20170626": "^3.4.0",
+    "cac": "^7.0.0",
+    "cliff": "^0.1.10",
+    "ink": "^7.0.1",
+    "inquirer": "^13.4.2",
+    "react": "^19.2.5",
+    "yaml": "^2.8.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/bun": "latest",
+    "@types/react": "^19.2.14",
+    "eslint": "^10.3.0",
+    "eslint-plugin-jsdoc": "^62.9.0",
+    "react-devtools-core": "^7.0.1",
+    "typescript": "^5.0.0",
+    "typescript-eslint": "^8.59.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
